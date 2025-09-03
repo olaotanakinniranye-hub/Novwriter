@@ -24,61 +24,155 @@ app.use(renderer)
 app.get('/', (c) => {
   return c.render(
     <div className="min-h-screen bg-white">
-      {/* Hero Section */}
-      <div className="bg-gradient-to-br from-blue-50 via-white to-purple-50">
-        {/* Navigation */}
-        <nav className="px-6 py-4">
-          <div className="max-w-7xl mx-auto flex items-center justify-between">
-            <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-lg">N</span>
+      {/* Hero Section - Exact Jasper Layout */}
+      <div className="relative overflow-hidden bg-white">
+        <div className="max-w-7xl mx-auto px-6 py-16 lg:py-24">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            {/* Left Column - Text Content */}
+            <div className="space-y-8">
+              {/* Trust indicator line */}
+              <p className="text-purple-600 font-medium text-lg">
+                World-class content teams trust Novwriter
+              </p>
+              
+              {/* Main headline */}
+              <h1 className="text-5xl lg:text-6xl xl:text-7xl font-bold text-gray-900 leading-tight tracking-tight">
+                AI built for content creators
+              </h1>
+              
+              {/* Supporting subheadline */}
+              <p className="text-xl lg:text-2xl text-gray-600 leading-relaxed font-medium">
+                Novwriter is the AI platform that unifies content creation, accelerates content velocity, and automates creative processes—at scale.
+              </p>
+              
+              {/* CTA Buttons */}
+              <div className="flex flex-col sm:flex-row gap-4 pt-2">
+                <button className="bg-gradient-to-r from-purple-600 to-blue-600 text-white px-8 py-4 rounded-xl text-lg font-semibold hover:from-purple-700 hover:to-blue-700 transition-all transform hover:scale-105 shadow-lg hover:shadow-xl">
+                  Start creating with Novwriter today
+                </button>
+                <button className="border-2 border-gray-200 text-gray-700 px-8 py-4 rounded-xl text-lg font-semibold hover:border-purple-300 hover:text-purple-600 transition-all hover:bg-purple-50">
+                  Watch demo
+                </button>
               </div>
-              <span className="text-2xl font-bold text-gray-900">Novwriter AI</span>
             </div>
-            <div className="hidden md:flex items-center space-x-8">
-              <a href="#features" className="text-gray-700 hover:text-blue-600 transition-colors">Features</a>
-              <a href="#pricing" className="text-gray-700 hover:text-blue-600 transition-colors">Pricing</a>
-              <a href="#" className="text-gray-700 hover:text-blue-600 transition-colors">Documentation</a>
-              <button className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">Start Free Trial</button>
+            
+            {/* Right Column - Hero Visual */}
+            <div className="relative">
+              {/* Main hero image placeholder */}
+              <div className="relative bg-gradient-to-br from-purple-50 to-blue-50 rounded-3xl p-8 shadow-2xl border border-gray-100">
+                <div className="bg-white rounded-2xl p-8 shadow-xl">
+                  {/* Browser chrome */}
+                  <div className="flex items-center space-x-2 mb-6">
+                    <div className="w-3 h-3 bg-red-400 rounded-full"></div>
+                    <div className="w-3 h-3 bg-yellow-400 rounded-full"></div>
+                    <div className="w-3 h-3 bg-green-400 rounded-full"></div>
+                  </div>
+                  
+                  {/* Content mockup */}
+                  <div className="space-y-4">
+                    <div className="flex items-center space-x-3 mb-4">
+                      <div className="w-8 h-8 bg-gradient-to-r from-purple-500 to-blue-500 rounded-lg"></div>
+                      <div className="h-4 bg-gradient-to-r from-purple-200 to-blue-200 rounded flex-1"></div>
+                    </div>
+                    <div className="space-y-3">
+                      <div className="h-3 bg-gray-200 rounded w-full"></div>
+                      <div className="h-3 bg-gray-200 rounded w-4/5"></div>
+                      <div className="h-3 bg-gray-200 rounded w-3/4"></div>
+                      <div className="h-3 bg-gray-200 rounded w-5/6"></div>
+                    </div>
+                    <div className="mt-6 p-4 bg-gradient-to-r from-purple-50 to-blue-50 rounded-lg border border-purple-100">
+                      <div className="h-3 bg-gradient-to-r from-purple-300 to-blue-300 rounded w-2/3 mb-2"></div>
+                      <div className="h-2 bg-purple-200 rounded w-1/2"></div>
+                    </div>
+                  </div>
+                </div>
+                
+                {/* Floating decorative elements */}
+                <div className="absolute -top-4 -right-4 w-16 h-16 bg-gradient-to-r from-yellow-400 to-orange-400 rounded-2xl opacity-80 animate-pulse transform rotate-12"></div>
+                <div className="absolute -bottom-6 -left-6 w-12 h-12 bg-gradient-to-r from-green-400 to-teal-400 rounded-xl opacity-80 animate-pulse delay-1000 transform -rotate-12"></div>
+                <div className="absolute top-1/4 -right-8 w-8 h-8 bg-gradient-to-r from-pink-400 to-red-400 rounded-full opacity-60 animate-pulse delay-500"></div>
+              </div>
             </div>
           </div>
-        </nav>
-
-        {/* Hero Content */}
-        <div className="px-6 py-16">
-          <div className="max-w-7xl mx-auto text-center">
-            <h1 className="text-5xl md:text-7xl font-bold text-gray-900 mb-6 leading-tight">
-              Novwriter AI – <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">Advanced Content Generation</span> Without Limits
-            </h1>
-            <p className="text-xl md:text-2xl text-gray-600 mb-8 max-w-4xl mx-auto leading-relaxed">
-              Harness the power of the world's best AI models to create SEO-ready, fact-checked, and brand-aligned content at scale.
-            </p>
-            
-            {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-              <button className="bg-blue-600 text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-blue-700 transition-all transform hover:scale-105 shadow-lg">
-                Start Free Trial
-              </button>
-              <button className="border-2 border-gray-300 text-gray-700 px-8 py-4 rounded-lg text-lg font-semibold hover:border-blue-600 hover:text-blue-600 transition-all">
-                Request a Demo
-              </button>
+        </div>
+        
+        {/* Three feature cards below hero - Jasper style */}
+        <div className="max-w-7xl mx-auto px-6 pb-16">
+          <div className="grid md:grid-cols-3 gap-8">
+            {/* Canvas */}
+            <div className="text-center group">
+              <div className="w-20 h-20 bg-gradient-to-r from-purple-100 to-blue-100 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+                <i className="fas fa-edit text-purple-600 text-2xl"></i>
+              </div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-3">Canvas</h3>
+              <p className="text-gray-600 text-lg leading-relaxed">Plan, create, and collaborate—intuitively and at scale.</p>
             </div>
-
-            {/* AI Model Logos */}
-            <div className="max-w-4xl mx-auto">
-              <p className="text-gray-500 mb-6">Powered by the world's leading AI models</p>
-              <div className="flex flex-wrap justify-center items-center gap-8 opacity-70">
-                <div className="bg-white px-6 py-3 rounded-lg shadow-sm border">
-                  <span className="font-semibold text-gray-700">OpenAI GPT-4</span>
+            
+            {/* Studio */}
+            <div className="text-center group">
+              <div className="w-20 h-20 bg-gradient-to-r from-blue-100 to-indigo-100 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+                <i className="fas fa-cogs text-blue-600 text-2xl"></i>
+              </div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-3">Studio</h3>
+              <p className="text-gray-600 text-lg leading-relaxed">Build custom, intelligent workflows—fast.</p>
+            </div>
+            
+            {/* Trust */}
+            <div className="text-center group">
+              <div className="w-20 h-20 bg-gradient-to-r from-indigo-100 to-purple-100 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+                <i className="fas fa-shield-alt text-indigo-600 text-2xl"></i>
+              </div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-3">Trust</h3>
+              <p className="text-gray-600 text-lg leading-relaxed">Stay safe, stay on-brand, and stay in control.</p>
+            </div>
+          </div>
+        </div>
+        
+        {/* Trust indicators - Jasper style logo band */}
+        <div className="border-t border-gray-100 bg-gray-50">
+          <div className="max-w-7xl mx-auto px-6 py-12">
+            <div className="text-center mb-8">
+              <p className="text-gray-500 font-medium">Trusted by content teams worldwide</p>
+            </div>
+            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-8 items-center opacity-60">
+              <div className="flex justify-center">
+                <div className="bg-white px-6 py-3 rounded-lg shadow-sm border border-gray-200">
+                  <span className="font-semibold text-gray-700 text-sm">OpenAI</span>
                 </div>
-                <div className="bg-white px-6 py-3 rounded-lg shadow-sm border">
-                  <span className="font-semibold text-gray-700">Anthropic Claude</span>
+              </div>
+              <div className="flex justify-center">
+                <div className="bg-white px-6 py-3 rounded-lg shadow-sm border border-gray-200">
+                  <span className="font-semibold text-gray-700 text-sm">Anthropic</span>
                 </div>
-                <div className="bg-white px-6 py-3 rounded-lg shadow-sm border">
-                  <span className="font-semibold text-gray-700">Google Gemini</span>
+              </div>
+              <div className="flex justify-center">
+                <div className="bg-white px-6 py-3 rounded-lg shadow-sm border border-gray-200">
+                  <span className="font-semibold text-gray-700 text-sm">Google</span>
                 </div>
-                <div className="bg-white px-6 py-3 rounded-lg shadow-sm border">
-                  <span className="font-semibold text-gray-700">Meta Llama</span>
+              </div>
+              <div className="flex justify-center">
+                <div className="bg-white px-6 py-3 rounded-lg shadow-sm border border-gray-200">
+                  <span className="font-semibold text-gray-700 text-sm">Meta</span>
+                </div>
+              </div>
+              <div className="flex justify-center">
+                <div className="bg-white px-6 py-3 rounded-lg shadow-sm border border-gray-200">
+                  <span className="font-semibold text-gray-700 text-sm">TechCorp</span>
+                </div>
+              </div>
+              <div className="flex justify-center">
+                <div className="bg-white px-6 py-3 rounded-lg shadow-sm border border-gray-200">
+                  <span className="font-semibold text-gray-700 text-sm">StartupXYZ</span>
+                </div>
+              </div>
+              <div className="flex justify-center">
+                <div className="bg-white px-6 py-3 rounded-lg shadow-sm border border-gray-200">
+                  <span className="font-semibold text-gray-700 text-sm">CreativeInc</span>
+                </div>
+              </div>
+              <div className="flex justify-center">
+                <div className="bg-white px-6 py-3 rounded-lg shadow-sm border border-gray-200">
+                  <span className="font-semibold text-gray-700 text-sm">AgencyPro</span>
                 </div>
               </div>
             </div>
