@@ -20,6 +20,585 @@ app.use('/static/*', serveStatic({ root: './public' }))
 // Use renderer for HTML pages
 app.use(renderer)
 
+// Features page
+app.get('/features', (c) => {
+  return c.render(
+    <div className="min-h-screen bg-white">
+      {/* Hero Section */}
+      <div className="relative overflow-hidden bg-gradient-to-br from-purple-50 to-blue-50">
+        <div className="max-w-7xl mx-auto px-6 py-20 lg:py-32">
+          <div className="text-center max-w-4xl mx-auto">
+            <h1 className="text-5xl lg:text-6xl xl:text-7xl font-bold text-gray-900 leading-tight tracking-tight mb-8">
+              Features that transform your content workflow
+            </h1>
+            <p className="text-xl lg:text-2xl text-gray-600 leading-relaxed mb-12">
+              From AI-powered writing to enterprise-grade workflows, Novwriter gives you everything you need to create, optimize, and scale content like never before.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <button className="bg-gradient-to-r from-purple-600 to-blue-600 text-white px-8 py-4 rounded-xl text-lg font-semibold hover:from-purple-700 hover:to-blue-700 transition-all transform hover:scale-105 shadow-lg hover:shadow-xl">
+                Start Free Trial
+              </button>
+              <button className="border-2 border-gray-200 text-gray-700 px-8 py-4 rounded-xl text-lg font-semibold hover:border-purple-300 hover:text-purple-600 transition-all hover:bg-purple-50">
+                Book a Demo
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      {/* AI Writer Module */}
+      <div className="py-20 px-6 bg-white">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            <div className="space-y-8">
+              <div className="inline-flex items-center px-4 py-2 bg-gradient-to-r from-purple-100 to-blue-100 rounded-full">
+                <i className="fas fa-edit text-purple-600 mr-2"></i>
+                <span className="text-purple-700 font-semibold">AI Writer</span>
+              </div>
+              <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 leading-tight tracking-tight">
+                The most advanced AI writing engine
+              </h2>
+              <p className="text-xl text-gray-600 leading-relaxed">
+                Powered by multiple AI models including GPT-4, Claude, and Gemini. Create everything from blog posts to entire content campaigns with unprecedented quality and speed.
+              </p>
+              <div className="space-y-4">
+                <div className="flex items-center">
+                  <i className="fas fa-check-circle text-green-600 mr-3"></i>
+                  <span className="text-gray-700">Multi-model AI routing for optimal results</span>
+                </div>
+                <div className="flex items-center">
+                  <i className="fas fa-check-circle text-green-600 mr-3"></i>
+                  <span className="text-gray-700">1-click blog writer with SERP analysis</span>
+                </div>
+                <div className="flex items-center">
+                  <i className="fas fa-check-circle text-green-600 mr-3"></i>
+                  <span className="text-gray-700">Bulk content generation (up to 1,000 pieces)</span>
+                </div>
+                <div className="flex items-center">
+                  <i className="fas fa-check-circle text-green-600 mr-3"></i>
+                  <span className="text-gray-700">Brand voice and tone consistency</span>
+                </div>
+              </div>
+            </div>
+            <div className="relative">
+              <div className="bg-gradient-to-br from-purple-100 to-blue-100 rounded-3xl p-8 shadow-2xl">
+                <div className="bg-white rounded-2xl p-8 shadow-xl">
+                  <div className="space-y-6">
+                    <div className="flex items-center space-x-3">
+                      <div className="w-10 h-10 bg-gradient-to-r from-purple-500 to-blue-500 rounded-xl flex items-center justify-center">
+                        <i className="fas fa-robot text-white"></i>
+                      </div>
+                      <div className="flex-1">
+                        <div className="h-4 bg-gradient-to-r from-purple-200 to-blue-200 rounded mb-2"></div>
+                        <div className="h-3 bg-gray-200 rounded w-3/4"></div>
+                      </div>
+                    </div>
+                    <div className="space-y-3">
+                      <div className="h-3 bg-gray-200 rounded"></div>
+                      <div className="h-3 bg-gray-200 rounded w-5/6"></div>
+                      <div className="h-3 bg-gray-200 rounded w-4/5"></div>
+                      <div className="h-3 bg-gray-200 rounded w-5/6"></div>
+                    </div>
+                    <div className="flex space-x-2">
+                      <div className="flex-1 h-10 bg-gradient-to-r from-green-100 to-green-200 rounded-lg border border-green-300"></div>
+                      <div className="w-20 h-10 bg-gradient-to-r from-purple-500 to-blue-500 rounded-lg"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      {/* SEO Research Module */}
+      <div className="py-20 px-6 bg-gray-50">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            <div className="relative order-2 lg:order-1">
+              <div className="bg-gradient-to-br from-green-100 to-teal-100 rounded-3xl p-8 shadow-2xl">
+                <div className="bg-white rounded-2xl p-8 shadow-xl">
+                  <div className="space-y-6">
+                    <div className="flex items-center justify-between mb-4">
+                      <span className="text-sm font-semibold text-green-700">SERP Analysis</span>
+                      <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+                    </div>
+                    <div className="grid grid-cols-3 gap-3">
+                      <div className="bg-green-50 p-3 rounded-lg border border-green-200">
+                        <div className="text-xs text-green-700 mb-1">Keywords</div>
+                        <div className="text-lg font-bold text-green-800">247</div>
+                      </div>
+                      <div className="bg-blue-50 p-3 rounded-lg border border-blue-200">
+                        <div className="text-xs text-blue-700 mb-1">Difficulty</div>
+                        <div className="text-lg font-bold text-blue-800">42</div>
+                      </div>
+                      <div className="bg-purple-50 p-3 rounded-lg border border-purple-200">
+                        <div className="text-xs text-purple-700 mb-1">Volume</div>
+                        <div className="text-lg font-bold text-purple-800">8.2K</div>
+                      </div>
+                    </div>
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between">
+                        <div className="h-3 bg-green-200 rounded flex-1 mr-2"></div>
+                        <span className="text-xs text-green-700">Rank #3</span>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <div className="h-3 bg-blue-200 rounded w-4/5 mr-2"></div>
+                        <span className="text-xs text-blue-700">Rank #5</span>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <div className="h-3 bg-purple-200 rounded w-2/3 mr-2"></div>
+                        <span className="text-xs text-purple-700">Rank #8</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="space-y-8 order-1 lg:order-2">
+              <div className="inline-flex items-center px-4 py-2 bg-gradient-to-r from-green-100 to-teal-100 rounded-full">
+                <i className="fas fa-search text-green-600 mr-2"></i>
+                <span className="text-green-700 font-semibold">SEO Research</span>
+              </div>
+              <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 leading-tight tracking-tight">
+                Research that ranks
+              </h2>
+              <p className="text-xl text-gray-600 leading-relaxed">
+                Built-in SERP analysis, competitor research, and keyword intelligence. Every piece of content is optimized to rank from day one.
+              </p>
+              <div className="space-y-4">
+                <div className="flex items-center">
+                  <i className="fas fa-check-circle text-green-600 mr-3"></i>
+                  <span className="text-gray-700">Real-time SERP analysis and competitor insights</span>
+                </div>
+                <div className="flex items-center">
+                  <i className="fas fa-check-circle text-green-600 mr-3"></i>
+                  <span className="text-gray-700">Keyword difficulty and search volume data</span>
+                </div>
+                <div className="flex items-center">
+                  <i className="fas fa-check-circle text-green-600 mr-3"></i>
+                  <span className="text-gray-700">Content gap analysis and optimization suggestions</span>
+                </div>
+                <div className="flex items-center">
+                  <i className="fas fa-check-circle text-green-600 mr-3"></i>
+                  <span className="text-gray-700">Local SEO matrix for service + location pages</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      {/* Features Comparison Table */}
+      <div className="py-20 px-6 bg-white">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 tracking-tight">
+              Complete feature comparison
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              See how Novwriter's features stack up across all plans
+            </p>
+          </div>
+          
+          <div className="bg-white rounded-2xl shadow-xl overflow-hidden border">
+            <div className="overflow-x-auto">
+              <table className="w-full">
+                <thead>
+                  <tr className="bg-gradient-to-r from-purple-600 to-blue-600 text-white">
+                    <th className="px-6 py-4 text-left font-semibold">Feature</th>
+                    <th className="px-6 py-4 text-center font-semibold">Starter</th>
+                    <th className="px-6 py-4 text-center font-semibold">Growth</th>
+                    <th className="px-6 py-4 text-center font-semibold">Business</th>
+                    <th className="px-6 py-4 text-center font-semibold">Custom</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-200">
+                  <tr>
+                    <td className="px-6 py-4 font-medium text-gray-900">AI Writer (GPT-4, Claude, Gemini)</td>
+                    <td className="px-6 py-4 text-center"><i className="fas fa-check text-green-600"></i></td>
+                    <td className="px-6 py-4 text-center"><i className="fas fa-check text-green-600"></i></td>
+                    <td className="px-6 py-4 text-center"><i className="fas fa-check text-green-600"></i></td>
+                    <td className="px-6 py-4 text-center"><i className="fas fa-check text-green-600"></i></td>
+                  </tr>
+                  <tr className="bg-gray-50">
+                    <td className="px-6 py-4 font-medium text-gray-900">SEO Research & SERP Analysis</td>
+                    <td className="px-6 py-4 text-center"><i className="fas fa-check text-green-600"></i></td>
+                    <td className="px-6 py-4 text-center"><i className="fas fa-check text-green-600"></i></td>
+                    <td className="px-6 py-4 text-center"><i className="fas fa-check text-green-600"></i></td>
+                    <td className="px-6 py-4 text-center"><i className="fas fa-check text-green-600"></i></td>
+                  </tr>
+                  <tr>
+                    <td className="px-6 py-4 font-medium text-gray-900">Citations & Fact-Checking</td>
+                    <td className="px-6 py-4 text-center"><span className="text-gray-400">Basic</span></td>
+                    <td className="px-6 py-4 text-center"><i className="fas fa-check text-green-600"></i></td>
+                    <td className="px-6 py-4 text-center"><i className="fas fa-check text-green-600"></i></td>
+                    <td className="px-6 py-4 text-center"><i className="fas fa-check text-green-600"></i></td>
+                  </tr>
+                  <tr className="bg-gray-50">
+                    <td className="px-6 py-4 font-medium text-gray-900">Bulk Content Generation</td>
+                    <td className="px-6 py-4 text-center"><span className="text-gray-400">10/month</span></td>
+                    <td className="px-6 py-4 text-center"><span className="text-gray-700">100/month</span></td>
+                    <td className="px-6 py-4 text-center"><span className="text-gray-700">1,000/month</span></td>
+                    <td className="px-6 py-4 text-center"><span className="text-gray-700">Unlimited</span></td>
+                  </tr>
+                  <tr>
+                    <td className="px-6 py-4 font-medium text-gray-900">Platform Integrations</td>
+                    <td className="px-6 py-4 text-center"><span className="text-gray-400">5 platforms</span></td>
+                    <td className="px-6 py-4 text-center"><span className="text-gray-700">20 platforms</span></td>
+                    <td className="px-6 py-4 text-center"><span className="text-gray-700">All platforms</span></td>
+                    <td className="px-6 py-4 text-center"><span className="text-gray-700">Custom APIs</span></td>
+                  </tr>
+                  <tr className="bg-gray-50">
+                    <td className="px-6 py-4 font-medium text-gray-900">Workflow Management</td>
+                    <td className="px-6 py-4 text-center"><i className="fas fa-times text-gray-400"></i></td>
+                    <td className="px-6 py-4 text-center"><span className="text-gray-400">Basic</span></td>
+                    <td className="px-6 py-4 text-center"><i className="fas fa-check text-green-600"></i></td>
+                    <td className="px-6 py-4 text-center"><i className="fas fa-check text-green-600"></i></td>
+                  </tr>
+                  <tr>
+                    <td className="px-6 py-4 font-medium text-gray-900">Team Collaboration</td>
+                    <td className="px-6 py-4 text-center"><span className="text-gray-400">1 user</span></td>
+                    <td className="px-6 py-4 text-center"><span className="text-gray-700">5 users</span></td>
+                    <td className="px-6 py-4 text-center"><span className="text-gray-700">25 users</span></td>
+                    <td className="px-6 py-4 text-center"><span className="text-gray-700">Unlimited</span></td>
+                  </tr>
+                  <tr className="bg-gray-50">
+                    <td className="px-6 py-4 font-medium text-gray-900">Enterprise Security (SSO, RBAC)</td>
+                    <td className="px-6 py-4 text-center"><i className="fas fa-times text-gray-400"></i></td>
+                    <td className="px-6 py-4 text-center"><i className="fas fa-times text-gray-400"></i></td>
+                    <td className="px-6 py-4 text-center"><i className="fas fa-check text-green-600"></i></td>
+                    <td className="px-6 py-4 text-center"><i className="fas fa-check text-green-600"></i></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          
+          <div className="text-center mt-12">
+            <button className="bg-gradient-to-r from-purple-600 to-blue-600 text-white px-10 py-5 rounded-xl text-xl font-bold hover:from-purple-700 hover:to-blue-700 transition-all transform hover:scale-105 shadow-lg">
+              Start Free Trial
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+})
+
+// Pricing page
+app.get('/pricing', (c) => {
+  return c.render(
+    <div className="min-h-screen bg-white">
+      {/* Hero Section */}
+      <div className="relative overflow-hidden bg-gradient-to-br from-purple-50 to-blue-50">
+        <div className="max-w-7xl mx-auto px-6 py-20 lg:py-32">
+          <div className="text-center max-w-4xl mx-auto">
+            <h1 className="text-5xl lg:text-6xl xl:text-7xl font-bold text-gray-900 leading-tight tracking-tight mb-8">
+              Simple, transparent pricing
+            </h1>
+            <p className="text-xl lg:text-2xl text-gray-600 leading-relaxed mb-12">
+              Choose the plan that scales with your content needs. All plans include our core AI features with no hidden fees.
+            </p>
+            
+            {/* Pricing Toggle */}
+            <div className="flex items-center justify-center mb-16">
+              <div className="bg-white rounded-2xl p-2 shadow-lg border">
+                <div className="flex space-x-2">
+                  <button className="px-6 py-3 bg-gradient-to-r from-purple-600 to-blue-600 text-white rounded-xl font-semibold transition-all">
+                    Monthly
+                  </button>
+                  <button className="px-6 py-3 text-gray-600 rounded-xl font-semibold hover:text-gray-900 transition-all">
+                    Annual
+                    <span className="ml-2 px-2 py-1 bg-green-100 text-green-700 text-xs rounded-full">Save 20%</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      {/* Pricing Cards */}
+      <div className="py-20 px-6 bg-white">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid lg:grid-cols-4 gap-8">
+            
+            {/* Starter Plan */}
+            <div className="bg-white rounded-3xl shadow-lg border border-gray-200 p-8 hover:shadow-xl transition-all">
+              <div className="text-center">
+                <h3 className="text-2xl font-bold text-gray-900 mb-2">Starter</h3>
+                <p className="text-gray-600 mb-6">Perfect for solo creators and small projects</p>
+                <div className="mb-8">
+                  <span className="text-5xl font-bold text-gray-900">$29</span>
+                  <span className="text-gray-600 ml-2">/month</span>
+                </div>
+                <button className="w-full bg-gray-900 text-white py-4 rounded-xl font-semibold hover:bg-gray-800 transition-all mb-8">
+                  Start Free Trial
+                </button>
+              </div>
+              
+              <div className="space-y-4">
+                <div className="flex items-center">
+                  <i className="fas fa-check text-green-600 mr-3"></i>
+                  <span className="text-gray-700">1 user account</span>
+                </div>
+                <div className="flex items-center">
+                  <i className="fas fa-check text-green-600 mr-3"></i>
+                  <span className="text-gray-700">10 articles per month</span>
+                </div>
+                <div className="flex items-center">
+                  <i className="fas fa-check text-green-600 mr-3"></i>
+                  <span className="text-gray-700">AI Writer (GPT-4, Claude)</span>
+                </div>
+                <div className="flex items-center">
+                  <i className="fas fa-check text-green-600 mr-3"></i>
+                  <span className="text-gray-700">Basic SEO research</span>
+                </div>
+                <div className="flex items-center">
+                  <i className="fas fa-check text-green-600 mr-3"></i>
+                  <span className="text-gray-700">5 platform integrations</span>
+                </div>
+                <div className="flex items-center">
+                  <i className="fas fa-check text-green-600 mr-3"></i>
+                  <span className="text-gray-700">Email support</span>
+                </div>
+              </div>
+            </div>
+            
+            {/* Growth Plan - Most Popular */}
+            <div className="bg-gradient-to-br from-purple-600 to-blue-600 rounded-3xl shadow-2xl p-8 text-white relative transform scale-105">
+              <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                <span className="bg-gradient-to-r from-yellow-400 to-orange-400 text-gray-900 px-6 py-2 rounded-full text-sm font-bold shadow-lg">
+                  Most Popular
+                </span>
+              </div>
+              
+              <div className="text-center">
+                <h3 className="text-2xl font-bold mb-2">Growth</h3>
+                <p className="text-purple-100 mb-6">Ideal for growing agencies and marketing teams</p>
+                <div className="mb-8">
+                  <span className="text-5xl font-bold">$99</span>
+                  <span className="text-purple-200 ml-2">/month</span>
+                </div>
+                <button className="w-full bg-white text-purple-600 py-4 rounded-xl font-semibold hover:bg-gray-50 transition-all mb-8">
+                  Start Free Trial
+                </button>
+              </div>
+              
+              <div className="space-y-4">
+                <div className="flex items-center">
+                  <i className="fas fa-check text-green-300 mr-3"></i>
+                  <span className="text-purple-50">5 user accounts</span>
+                </div>
+                <div className="flex items-center">
+                  <i className="fas fa-check text-green-300 mr-3"></i>
+                  <span className="text-purple-50">100 articles per month</span>
+                </div>
+                <div className="flex items-center">
+                  <i className="fas fa-check text-green-300 mr-3"></i>
+                  <span className="text-purple-50">AI Writer + Bulk generation</span>
+                </div>
+                <div className="flex items-center">
+                  <i className="fas fa-check text-green-300 mr-3"></i>
+                  <span className="text-purple-50">Advanced SEO + SERP analysis</span>
+                </div>
+                <div className="flex items-center">
+                  <i className="fas fa-check text-green-300 mr-3"></i>
+                  <span className="text-purple-50">Citations & fact-checking</span>
+                </div>
+                <div className="flex items-center">
+                  <i className="fas fa-check text-green-300 mr-3"></i>
+                  <span className="text-purple-50">20 platform integrations</span>
+                </div>
+                <div className="flex items-center">
+                  <i className="fas fa-check text-green-300 mr-3"></i>
+                  <span className="text-purple-50">Priority support</span>
+                </div>
+              </div>
+            </div>
+            
+            {/* Business Plan */}
+            <div className="bg-white rounded-3xl shadow-lg border border-gray-200 p-8 hover:shadow-xl transition-all">
+              <div className="text-center">
+                <h3 className="text-2xl font-bold text-gray-900 mb-2">Business</h3>
+                <p className="text-gray-600 mb-6">Advanced features for enterprises and large teams</p>
+                <div className="mb-8">
+                  <span className="text-5xl font-bold text-gray-900">$299</span>
+                  <span className="text-gray-600 ml-2">/month</span>
+                </div>
+                <button className="w-full bg-gray-900 text-white py-4 rounded-xl font-semibold hover:bg-gray-800 transition-all mb-8">
+                  Contact Sales
+                </button>
+              </div>
+              
+              <div className="space-y-4">
+                <div className="flex items-center">
+                  <i className="fas fa-check text-green-600 mr-3"></i>
+                  <span className="text-gray-700">25 user accounts</span>
+                </div>
+                <div className="flex items-center">
+                  <i className="fas fa-check text-green-600 mr-3"></i>
+                  <span className="text-gray-700">1,000 articles per month</span>
+                </div>
+                <div className="flex items-center">
+                  <i className="fas fa-check text-green-600 mr-3"></i>
+                  <span className="text-gray-700">Everything in Growth</span>
+                </div>
+                <div className="flex items-center">
+                  <i className="fas fa-check text-green-600 mr-3"></i>
+                  <span className="text-gray-700">Advanced workflows & approval</span>
+                </div>
+                <div className="flex items-center">
+                  <i className="fas fa-check text-green-600 mr-3"></i>
+                  <span className="text-gray-700">SSO & enterprise security</span>
+                </div>
+                <div className="flex items-center">
+                  <i className="fas fa-check text-green-600 mr-3"></i>
+                  <span className="text-gray-700">All platform integrations</span>
+                </div>
+                <div className="flex items-center">
+                  <i className="fas fa-check text-green-600 mr-3"></i>
+                  <span className="text-gray-700">Dedicated account manager</span>
+                </div>
+              </div>
+            </div>
+            
+            {/* Custom Plan */}
+            <div className="bg-gradient-to-br from-gray-900 to-gray-800 rounded-3xl shadow-lg p-8 text-white">
+              <div className="text-center">
+                <h3 className="text-2xl font-bold mb-2">Custom</h3>
+                <p className="text-gray-300 mb-6">White-label solutions and custom deployments</p>
+                <div className="mb-8">
+                  <span className="text-4xl font-bold">Custom</span>
+                </div>
+                <button className="w-full bg-white text-gray-900 py-4 rounded-xl font-semibold hover:bg-gray-100 transition-all mb-8">
+                  Contact Sales
+                </button>
+              </div>
+              
+              <div className="space-y-4">
+                <div className="flex items-center">
+                  <i className="fas fa-check text-green-400 mr-3"></i>
+                  <span className="text-gray-200">Unlimited users & usage</span>
+                </div>
+                <div className="flex items-center">
+                  <i className="fas fa-check text-green-400 mr-3"></i>
+                  <span className="text-gray-200">White-label branding</span>
+                </div>
+                <div className="flex items-center">
+                  <i className="fas fa-check text-green-400 mr-3"></i>
+                  <span className="text-gray-200">Custom AI model training</span>
+                </div>
+                <div className="flex items-center">
+                  <i className="fas fa-check text-green-400 mr-3"></i>
+                  <span className="text-gray-200">Dedicated cloud deployment</span>
+                </div>
+                <div className="flex items-center">
+                  <i className="fas fa-check text-green-400 mr-3"></i>
+                  <span className="text-gray-200">Custom API integrations</span>
+                </div>
+                <div className="flex items-center">
+                  <i className="fas fa-check text-green-400 mr-3"></i>
+                  <span className="text-gray-200">24/7 priority support</span>
+                </div>
+                <div className="flex items-center">
+                  <i className="fas fa-check text-green-400 mr-3"></i>
+                  <span className="text-gray-200">SLA guarantees</span>
+                </div>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+      
+      {/* FAQ Section */}
+      <div className="py-20 px-6 bg-gray-50">
+        <div className="max-w-4xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 tracking-tight">
+              Frequently asked questions
+            </h2>
+            <p className="text-xl text-gray-600">
+              Everything you need to know about Novwriter AI pricing
+            </p>
+          </div>
+          
+          <div className="space-y-8">
+            <div className="bg-white rounded-2xl p-8 shadow-sm">
+              <h3 className="text-xl font-bold text-gray-900 mb-4">What's included in the free trial?</h3>
+              <p className="text-gray-600 leading-relaxed">
+                All plans come with a 14-day free trial that includes access to all features in your selected plan. No credit card required to start.
+              </p>
+            </div>
+            
+            <div className="bg-white rounded-2xl p-8 shadow-sm">
+              <h3 className="text-xl font-bold text-gray-900 mb-4">Can I change plans anytime?</h3>
+              <p className="text-gray-600 leading-relaxed">
+                Yes, you can upgrade or downgrade your plan at any time. Changes take effect immediately, and we'll prorate the billing accordingly.
+              </p>
+            </div>
+            
+            <div className="bg-white rounded-2xl p-8 shadow-sm">
+              <h3 className="text-xl font-bold text-gray-900 mb-4">Do you offer annual discounts?</h3>
+              <p className="text-gray-600 leading-relaxed">
+                Yes! Annual plans save you 20% compared to monthly billing. You'll get 2 months free when you pay annually.
+              </p>
+            </div>
+            
+            <div className="bg-white rounded-2xl p-8 shadow-sm">
+              <h3 className="text-xl font-bold text-gray-900 mb-4">What happens if I exceed my content limit?</h3>
+              <p className="text-gray-600 leading-relaxed">
+                We'll notify you before you reach your limit. You can either upgrade your plan or purchase additional content credits for that month.
+              </p>
+            </div>
+            
+            <div className="bg-white rounded-2xl p-8 shadow-sm">
+              <h3 className="text-xl font-bold text-gray-900 mb-4">Is there a setup fee or long-term contract?</h3>
+              <p className="text-gray-600 leading-relaxed">
+                No setup fees and no long-term contracts. You can cancel anytime with 30 days notice. Enterprise plans may have custom terms.
+              </p>
+            </div>
+            
+            <div className="bg-white rounded-2xl p-8 shadow-sm">
+              <h3 className="text-xl font-bold text-gray-900 mb-4">Do you offer custom enterprise solutions?</h3>
+              <p className="text-gray-600 leading-relaxed">
+                Yes! Our Custom plan includes white-label options, dedicated deployments, custom integrations, and SLA guarantees. Contact our sales team to learn more.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      {/* CTA Section */}
+      <div className="py-20 px-6 bg-gradient-to-br from-purple-600 to-blue-600 text-white">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-4xl md:text-5xl font-bold mb-6 tracking-tight">
+            Ready to transform your content workflow?
+          </h2>
+          <p className="text-xl mb-12 opacity-90 leading-relaxed">
+            Start your free trial today. No credit card required.
+          </p>
+          
+          <div className="flex flex-col sm:flex-row gap-6 justify-center">
+            <button className="bg-white text-purple-600 px-10 py-5 rounded-xl text-xl font-bold hover:bg-gray-100 transition-all transform hover:scale-105 shadow-lg">
+              Start Free Trial
+            </button>
+            <button className="border-2 border-white text-white px-10 py-5 rounded-xl text-xl font-bold hover:bg-white hover:text-purple-600 transition-all">
+              Contact Sales
+            </button>
+          </div>
+          
+          <p className="text-purple-200 mt-8 text-sm">
+            Join 10,000+ content teams already using Novwriter AI
+          </p>
+        </div>
+      </div>
+    </div>
+  )
+})
+
 // Homepage
 app.get('/', (c) => {
   return c.render(
