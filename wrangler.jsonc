@@ -1,33 +1,41 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "webapp",
+  "main": "src/index.tsx",
   "compatibility_date": "2025-09-03",
   "pages_build_output_dir": "./dist",
-  "compatibility_flags": [
-    "nodejs_compat"
-  ]
-  // "vars": {
-  //   "MY_VAR": "my-variable"
-  // },
+  "compatibility_flags": ["nodejs_compat"],
+  
+  // Cloudflare D1 Database for core application data
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "webapp-production",
+      "database_id": "your-database-id-here"
+    }
+  ],
+  
+  // Optional KV Storage for caching and rate limiting
+  // Uncomment and configure when needed:
   // "kv_namespaces": [
   //   {
-  //     "binding": "MY_KV_NAMESPACE",
-  //     "id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  //     "binding": "KV",
+  //     "id": "your-kv-id",
+  //     "preview_id": "your-kv-preview-id"
   //   }
   // ],
+  
+  // Optional R2 Storage for file uploads
+  // Uncomment and configure when needed:
   // "r2_buckets": [
   //   {
-  //     "binding": "MY_BUCKET",
-  //     "bucket_name": "my-bucket"
+  //     "binding": "R2",
+  //     "bucket_name": "webapp-uploads"
   //   }
   // ],
-  // "d1_databases": [
-  //   {
-  //     "binding": "MY_DB",
-  //     "database_name": "my-database",
-  //     "database_id": ""
-  //   }
-  // ],
+  
+  // Optional Cloudflare AI for additional model integration
+  // Uncomment when using Cloudflare Workers AI:
   // "ai": {
   //   "binding": "AI"
   // }

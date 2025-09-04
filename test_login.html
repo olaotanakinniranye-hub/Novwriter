@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Login Flow</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-8">
+    <div class="max-w-md mx-auto bg-white rounded-lg shadow-md p-6">
+        <h1 class="text-2xl font-bold mb-4">Test Login Flow</h1>
+        
+        <div class="space-y-4">
+            <button id="testLogin" class="w-full bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-600">
+                Test Login API
+            </button>
+            
+            <button id="testDashboard" class="w-full bg-green-500 text-white py-2 px-4 rounded hover:bg-green-600">
+                Test Dashboard Access
+            </button>
+            
+            <button id="clearCookies" class="w-full bg-red-500 text-white py-2 px-4 rounded hover:bg-red-600">
+                Clear Cookies
+            </button>
+        </div>
+        
+        <div id="results" class="mt-4 p-3 bg-gray-50 rounded text-sm font-mono whitespace-pre-wrap"></div>
+    </div>
+
+    <script>
+        const log = (message) => {
+            const results = document.getElementById('results');
+            results.textContent += new Date().toLocaleTimeString() + ': ' + message + '\n';
+            console.log(message);
+        };
+
+        document.getElementById('testLogin').addEventListener('click', async () => {
+            log('Testing login API...');
+            try {
+                const response = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ 
+                        email: 'demo@novwriter.ai', 
+                        password: 'demo123' 
+                    })
+                });
+                
+                const data = await response.json();
+                log(`Login response: ${JSON.stringify(data, null, 2)}`);
+                
+                if (data.success) {
+                    document.cookie = `auth_token=${data.token}; path=/; max-age=604800; SameSite=Lax`;
+                    log('Cookie set successfully');
+                }
+            } catch (error) {
+                log(`Login error: ${error.message}`);
+            }
+        });
+
+        document.getElementById('testDashboard').addEventListener('click', async () => {
+            log('Testing dashboard access...');
+            try {
+                const response = await fetch('/dashboard', {
+                    credentials: 'include'
+                });
+                
+                log(`Dashboard response status: ${response.status}`);
+                
+                if (response.ok) {
+                    log('Dashboard access successful');
+                    window.open('/dashboard', '_blank');
+                } else {
+                    log('Dashboard access failed - likely not authenticated');
+                }
+            } catch (error) {
+                log(`Dashboard error: ${error.message}`);
+            }
+        });
+
+        document.getElementById('clearCookies').addEventListener('click', () => {
+            document.cookie = 'auth_token=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';
+            log('Cookies cleared');
+        });
+
+        // Show current cookies
+        log(`Current cookies: ${document.cookie}`);
+    </script>
+</body>
+</html>
